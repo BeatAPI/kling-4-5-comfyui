@@ -5,148 +5,79 @@
     {
       "id": 1,
       "type": "LoadImage",
-      "pos": [
-        60,
-        180
-      ],
-      "size": [
-        300,
-        314
-      ],
+      "pos": [60, 180],
+      "size": [300, 314],
       "flags": {},
       "order": 0,
       "mode": 0,
       "outputs": [
-        {
-          "name": "IMAGE",
-          "type": "IMAGE",
-          "links": [
-            1
-          ]
-        },
-        {
-          "name": "MASK",
-          "type": "MASK",
-          "links": null
-        }
+        { "name": "IMAGE", "type": "IMAGE", "links": [1] },
+        { "name": "MASK", "type": "MASK", "links": null }
       ],
-      "widgets_values": [
-        "first_frame.png",
-        "image"
-      ]
+      "widgets_values": ["first_frame.png", "image"]
     },
     {
       "id": 2,
-      "type": "BeatAPIKling5VideoNode",
-      "pos": [
-        420,
-        180
-      ],
-      "size": [
-        420,
-        380
-      ],
+      "type": "BeatAPIKling45VideoNode",
+      "pos": [420, 180],
+      "size": [420, 420],
       "flags": {},
       "order": 1,
       "mode": 0,
       "inputs": [
-        {
-          "name": "first_frame",
-          "type": "IMAGE",
-          "link": 1
-        }
+        { "name": "first_frame", "type": "IMAGE", "link": 1 }
       ],
       "outputs": [
-        {
-          "name": "video_url",
-          "type": "STRING",
-          "links": [
-            2
-          ]
-        },
-        {
-          "name": "task_id",
-          "type": "STRING",
-          "links": null
-        }
+        { "name": "video_url", "type": "STRING", "links": [2] },
+        { "name": "task_id", "type": "STRING", "links": null }
       ],
       "properties": {
-        "Node name for S&R": "BeatAPIKling5VideoNode"
+        "Node name for S&R": "BeatAPIKling45VideoNode"
       },
       "widgets_values": [
         "Gentle cinematic dolly-in with natural wind movement across the scene and soft lighting shift.",
-        "kling-v4",
-        5,
-        "720p",
-        "16:9"
+        "kling-v4.5-preview",
+        8,
+        "1080p",
+        "16:9",
+        false,
+        true
       ]
     },
     {
       "id": 3,
-      "type": "BeatAPIKling5VideoSaver",
-      "pos": [
-        900,
-        180
-      ],
-      "size": [
-        340,
-        160
-      ],
+      "type": "BeatAPIKling45VideoSaver",
+      "pos": [900, 180],
+      "size": [340, 160],
       "flags": {},
       "order": 2,
       "mode": 0,
       "inputs": [
-        {
-          "name": "video_url",
-          "type": "STRING",
-          "link": 2
-        }
+        { "name": "video_url", "type": "STRING", "link": 2 }
       ],
       "outputs": [
-        {
-          "name": "file_path",
-          "type": "STRING",
-          "links": null
-        },
-        {
-          "name": "bytes_written",
-          "type": "INT",
-          "links": null
-        }
+        { "name": "file_path", "type": "STRING", "links": null },
+        { "name": "bytes_written", "type": "INT", "links": null }
       ],
       "properties": {
-        "Node name for S&R": "BeatAPIKling5VideoSaver"
+        "Node name for S&R": "BeatAPIKling45VideoSaver"
       },
       "widgets_values": [
-        "beatapi_kling_5_i2v",
+        "beatapi_kling_4_5_i2v",
         "output",
         120
       ]
     }
   ],
   "links": [
-    [
-      1,
-      1,
-      0,
-      2,
-      0,
-      "IMAGE"
-    ],
-    [
-      2,
-      2,
-      0,
-      3,
-      0,
-      "STRING"
-    ]
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 2, 0, 3, 0, "STRING"]
   ],
   "groups": [],
   "config": {},
   "extra": {
     "beatapi_workflow": "image-to-video",
-    "model": "kling-v4"
+    "model": "kling-v4.5-preview"
   },
   "version": 0.4
 }

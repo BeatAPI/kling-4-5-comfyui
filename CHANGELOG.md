@@ -1,16 +1,16 @@
 # Changelog
 
-All notable changes to **BeatAPI/kling-5-comfyui** are documented in this file.
+All notable changes to **BeatAPI/kling-4-5-comfyui** are documented in this file.
 
-## [1.1.0] - 2026-12-08
+## [2.0.0] - 2026-12-16
 
-### Added
-- Custom vector hero banner (`assets/banner.svg`) and model-specific production Prompt & Workflow Cookbook.
-- Community standards suite (`CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`).
-- New `VideoSaver` ComfyUI node for automatic local MP4 downloads plus updated end-to-end `workflows/*.json`.
+### Changed
+- Upgraded ComfyUI custom nodes to live **Kling 4.5 Preview** (`kling-v4.5-preview`) under category `BeatAPI/Kling 4.5`.
+- Renamed nodes to `BeatAPIKling45VideoNode` and `BeatAPIKling45VideoSaver`, and added `BeatAPIKling45FinalizeDraftNode` for promoting 480p drafts (`draft_task_id`) to 1080p finals within 7 days.
+- Added support for **4–45s duration**, **6 aspect ratios** (`16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`), **Draft Mode (`draft: true`)**, **synced stereo audio (`generate_audio`)**, and **first + last frame `IMAGE` tensor upload** via `POST /v1/files`.
+- Updated starter workflows (`workflows/text-to-video.json`, `workflows/image-to-video.json`, `workflows/draft-to-final.json`).
 
 ## [1.0.0] - 2026-12-08
 
 ### Added
-- Initial release integrating **Kling 5.0 / Kling 5** (default live BeatAPI route `kling-v4`) against `POST https://api.beatapi.io/v1/videos/tasks`, `GET /v1/tasks/{task_id}`, and `POST /v1/files`.
-- Automated GitHub Actions CI (`.github/workflows/ci.yml`) validating build and test suite on every push.
+- Initial ComfyUI custom node pack with zero-dependency BeatAPI gateway client and CI verification.

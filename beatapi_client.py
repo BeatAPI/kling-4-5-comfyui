@@ -1,9 +1,10 @@
-"""Zero-dependency BeatAPI gateway client for Kling 5 ComfyUI custom nodes."""
+"""Zero-dependency BeatAPI gateway client for Kling 4.5 Preview ComfyUI custom nodes."""
 from __future__ import annotations
 
 import io
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
@@ -11,8 +12,9 @@ import uuid
 from typing import Any, Dict
 
 DEFAULT_BASE_URL = "https://api.beatapi.io"
-DEFAULT_MODEL = "kling-v4"
+DEFAULT_MODEL = "kling-v4.5-preview"
 MODEL_ENDPOINT = "/v1/videos/tasks"
+TASK_ID_RE = re.compile(r"^task_[0-9A-Za-z]{32}$")
 
 
 class BeatAPIError(RuntimeError):
@@ -37,7 +39,13 @@ def resolve_model(explicit: str = "") -> str:
     return (explicit or os.environ.get("BEATAPI_MODEL", DEFAULT_MODEL)).strip() or DEFAULT_MODEL
 
 
-def _http_json(method: str, url: str, headers: Dict[str, str], body: bytes | None = None, timeout: int = 45) -> Dict[str, Any]:
+def _http_json(
+    method: str,
+    url: str,
+    headers: Dict[str, str],
+    body: bytes | None = None,
+    timeout: int = 60,
+) -> Dict[str, Any]:
     req = urllib.request.Request(url, data=body, headers=headers, method=method)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -64,7 +72,7 @@ def upload_png_bytes(png_bytes: bytes, api_key: str, base_url: str = "") -> str:
             "Authorization": f"Bearer {resolve_api_key(api_key)}",
             "Content-Type": "image/png",
             "Content-Length": str(len(png_bytes)),
-            "User-Agent": "beatapi-comfyui/1.0.0",
+            "User-Agent": "beatapi-kling-4-5-comfyui/2.0.0",
         },
         body=png_bytes,
         timeout=60,
@@ -80,7 +88,7 @@ def submit_and_poll(
     payload: Dict[str, Any],
     api_key: str,
     base_url: str = "",
-    poll_timeout: int = 600,
+    poll_timeout: int = 900,
 ) -> Dict[str, Any]:
     """Submit an async generation task to BeatAPI and poll GET /v1/tasks/{id} until terminal."""
     key = resolve_api_key(api_key)
@@ -92,10 +100,10 @@ def submit_and_poll(
             "Authorization": f"Bearer {key}",
             "Content-Type": "application/json",
             "Idempotency-Key": str(uuid.uuid4()),
-            "User-Agent": "beatapi-comfyui/1.0.0",
+            "User-Agent": "beatapi-kling-4-5-comfyui/2.0.0",
         },
         body=json.dumps(payload).encode("utf-8"),
-        timeout=45,
+        timeout=60,
     )
     task = body.get("data") or body
     task_id = task["id"]
@@ -104,12 +112,12 @@ def submit_and_poll(
     while task.get("status") not in ("succeeded", "failed", "canceled"):
         if time.time() >= deadline:
             raise BeatAPIError(f"Task {task_id} timed out after {poll_timeout}s (status={task.get('status')}).")
-        wait_s = max(4, min(15, int(task.get("poll_after_seconds") or 6)))
+        wait_s = max(4, min(15, int(task.get("poll_after_seconds") or 8)))
         time.sleep(wait_s)
         poll_body = _http_json(
             "GET",
             f"{root}/v1/tasks/{task_id}",
-            headers={"Authorization": f"Bearer {key}", "User-Agent": "beatapi-comfyui/1.0.0"},
+            headers={"Authorization": f"Bearer {key}", "User-Agent": "beatapi-kling-4-5-comfyui/2.0.0"},
             timeout=30,
         )
         task = poll_body.get("data") or poll_body

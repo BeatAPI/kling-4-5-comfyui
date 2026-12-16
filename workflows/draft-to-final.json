@@ -1,0 +1,86 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "BeatAPIKling45VideoNode",
+      "pos": [100, 180],
+      "size": [420, 420],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "outputs": [
+        { "name": "video_url", "type": "STRING", "links": null },
+        { "name": "task_id", "type": "STRING", "links": [1] }
+      ],
+      "properties": {
+        "Node name for S&R": "BeatAPIKling45VideoNode"
+      },
+      "widgets_values": [
+        "A tracking shot follows a red vintage tram through a rain-soaked city street at night, neon reflections on wet tracks.",
+        "kling-v4.5-preview",
+        8,
+        "480p",
+        "16:9",
+        true,
+        true
+      ]
+    },
+    {
+      "id": 2,
+      "type": "BeatAPIKling45FinalizeDraftNode",
+      "pos": [580, 180],
+      "size": [360, 180],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        { "name": "draft_task_id", "type": "STRING", "link": 1 }
+      ],
+      "outputs": [
+        { "name": "video_url", "type": "STRING", "links": [2] },
+        { "name": "task_id", "type": "STRING", "links": null }
+      ],
+      "properties": {
+        "Node name for S&R": "BeatAPIKling45FinalizeDraftNode"
+      },
+      "widgets_values": ["", 900]
+    },
+    {
+      "id": 3,
+      "type": "BeatAPIKling45VideoSaver",
+      "pos": [1000, 180],
+      "size": [340, 160],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [
+        { "name": "video_url", "type": "STRING", "link": 2 }
+      ],
+      "outputs": [
+        { "name": "file_path", "type": "STRING", "links": null },
+        { "name": "bytes_written", "type": "INT", "links": null }
+      ],
+      "properties": {
+        "Node name for S&R": "BeatAPIKling45VideoSaver"
+      },
+      "widgets_values": [
+        "beatapi_kling_4_5_final",
+        "output",
+        120
+      ]
+    }
+  ],
+  "links": [
+    [1, 1, 1, 2, 0, "STRING"],
+    [2, 2, 0, 3, 0, "STRING"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "beatapi_workflow": "draft-to-final",
+    "model": "kling-v4.5-preview"
+  },
+  "version": 0.4
+}

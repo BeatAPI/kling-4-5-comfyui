@@ -1,14 +1,14 @@
 [project]
-name = "kling-5-comfyui"
-description = "Kling 5 watchlist integration running today on BeatAPI live Kling v4 & v4 Flash (3–30s 1080p video, up to 10 keyframes, native audio)."
-version = "1.1.0"
+name = "kling-4-5-comfyui"
+description = "ComfyUI custom nodes for live Kling 4.5 Preview (kling-v4.5-preview) via BeatAPI — 4–45s 1080p video, synced stereo audio, first & last frames, and 480p Draft Mode to 1080p Final promotion."
+version = "2.0.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
 
 [project.urls]
-Repository = "https://github.com/BeatAPI/kling-5-comfyui"
-Homepage = "https://beatapi.io/kling-v4-api"
+Repository = "https://github.com/BeatAPI/kling-4-5-comfyui"
+Homepage = "https://beatapi.io/kling-4.5-api"
 
 [tool.comfy]
 PublisherId = "beatapi"
-DisplayName = "BeatAPI Kling 5 Nodes"
+DisplayName = "BeatAPI Kling 4.5 Preview Nodes"
