@@ -10,7 +10,7 @@
 [![Powered by BeatAPI](https://img.shields.io/badge/Powered%20by-BeatAPI-1258ff?style=flat-square)](https://beatapi.io/kling-4.5-api)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](LICENSE)
 
-**[Kling 4.5 Preview API Page](https://beatapi.io/kling-4.5-api) ([中文](https://beatapi.io/zh/kling-4.5-api) · [日本語](https://beatapi.io/ja/kling-4.5-api)) · [Prompt Gallery](https://beatapi.io/kling-4-5-prompts) ([中文](https://beatapi.io/zh/kling-4-5-prompts)) · [Awesome Prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts) · [API Reference](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview) · [What Is Kling 4.5 Preview?](https://beatapi.io/blog/what-is-kling-4-5-preview) · [API Starter Kit](https://github.com/BeatAPI/kling-4-5-api) · [MCP Server](https://github.com/BeatAPI/kling-4-5-mcp) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-kling-4-5)**
+**[Kling 4.5 Preview API Page](https://beatapi.io/kling-4.5-api) ([中文](https://beatapi.io/zh/kling-4.5-api) · [日本語](https://beatapi.io/ja/kling-4.5-api)) · [Prompt Gallery](https://beatapi.io/kling-4-5-prompts) ([中文](https://beatapi.io/zh/kling-4-5-prompts)) · [Awesome Prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts) · [API Reference](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview) · [What Is Kling 4.5 Preview?](https://beatapi.io/blog/what-is-kling-4-5-preview) · [API Starter Kit](https://github.com/BeatAPI/kling-4-5-api) · [MCP Server](https://github.com/BeatAPI/kling-4-5-mcp) · [n8n Node](https://github.com/BeatAPI/n8n-nodes-kling-4-5)**
 
 Cloud-hosted **ComfyUI custom nodes** for live **Kling 4.5 Preview** (`kling-v4.5-preview`) via BeatAPI (`POST https://api.beatapi.io/v1/videos/tasks`) — **zero local GPU VRAM required**. Generate 4–45s 1080p videos with synced stereo audio, animate first & last `IMAGE` tensors, iterate cheaply in **480p Draft Mode**, and promote winning takes to **1080p Finals** inside your ComfyUI graph.
 
@@ -63,7 +63,7 @@ python3 -m unittest discover -s tests -v
 - **Kling 4.5 Prompt Gallery:** [beatapi.io/kling-4-5-prompts](https://beatapi.io/kling-4-5-prompts) · [中文画廊](https://beatapi.io/zh/kling-4-5-prompts)
 - **Awesome Kling 4.5 Prompts (GitHub):** [BeatAPI/awesome-kling-4-5-prompts](https://github.com/BeatAPI/awesome-kling-4-5-prompts)
 - **What Is Kling 4.5 Preview?:** [beatapi.io/blog/what-is-kling-4-5-preview](https://beatapi.io/blog/what-is-kling-4-5-preview)
-- **API Documentation:** [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://docs.beatapi.io/api-reference/video-api/kling-v4-5-preview) · [docs.beatapi.io](https://docs.beatapi.io)
+- **API Documentation:** [docs.beatapi.io/api-reference/video-api/kling-v4-5-preview](https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview) · [docs.beatapi.io](https://beatapi.io/docs)
 - **Python / Node.js / TypeScript / cURL Starter Kit:** [BeatAPI/kling-4-5-api](https://github.com/BeatAPI/kling-4-5-api)
 - **MCP Server (Claude / Cursor / Glama):** [BeatAPI/kling-4-5-mcp](https://github.com/BeatAPI/kling-4-5-mcp)
 - **n8n Community Node:** [BeatAPI/n8n-nodes-kling-4-5](https://github.com/BeatAPI/n8n-nodes-kling-4-5)
