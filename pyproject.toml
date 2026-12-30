@@ -1,11 +1,15 @@
 [project]
 name = "kling-4-5-comfyui"
-description = "ComfyUI custom nodes for live Kling 4.5 Preview (kling-v4.5-preview) via BeatAPI — 4–45s 1080p video, synced stereo audio, first & last frames, and 480p Draft Mode to 1080p Final promotion."
+description = "Kling 4.5 ComfyUI nodes for text-to-video, first and last frames, and 480p draft to 1080p rendering."
 version = "2.0.0"
 license = { file = "LICENSE" }
 dependencies = ["Pillow>=10.0.0"]
+keywords = ["kling-4-5", "kling-4-5-api", "kuaishou", "text-to-video", "image-to-video", "comfyui"]
 
 [project.urls]
+Documentation = "https://beatapi.io/docs/api-reference/video-api/kling-v4-5-preview"
+Pricing = "https://beatapi.io/pricing"
+"Prompt Gallery" = "https://beatapi.io/kling-4-5-prompts"
 Repository = "https://github.com/BeatAPI/kling-4-5-comfyui"
 Homepage = "https://beatapi.io/kling-4.5-api"
 
