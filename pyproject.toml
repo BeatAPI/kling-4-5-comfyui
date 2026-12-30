@@ -15,4 +15,4 @@ Homepage = "https://beatapi.io/kling-4.5-api"
 
 [tool.comfy]
 PublisherId = "beatapi"
-DisplayName = "BeatAPI Kling 4.5 Preview Nodes"
+DisplayName = "Kling 4.5 ComfyUI Nodes"
